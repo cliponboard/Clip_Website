@@ -32,9 +32,9 @@
   video::-webkit-media-controls, video::-webkit-media-controls-panel, video::-webkit-media-controls-play-button, video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
   #hero-tagline h2 { flex: 0 0 auto; white-space: nowrap; }
   #hero-tagline-text { flex: 1 1 0; min-width: 0; }
-  @media (max-width: 760px) {
+  @media (max-width: 767px) {
     #hero-tagline { flex-wrap: wrap !important; }
-    #hero-tagline-text { flex: 0 1 auto; }
+    #hero-tagline-text { flex: 1 1 100% !important; max-width: 100% !important; margin: 0 !important; padding-top: 0 !important; text-align: left !important; }
   }
   @media (max-width: 767px) {
     #contact-main { padding: 32px 20px !important; align-items: stretch !important; }
@@ -51,7 +51,6 @@
     html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; }
     html[data-over-hero="true"] #header-bar { background: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
     #mobile-logo { position: relative; }
-    #hero-tagline-text { display: none !important; }
     #mobile-logo-white { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     html[data-over-hero="true"] #mobile-logo img:first-child { opacity: 0; }
     html[data-over-hero="true"] #mobile-logo-white { display: block !important; opacity: 1 !important; }
@@ -208,7 +207,7 @@
     
     <section id="hero-tagline" style="padding: 56px 32px 32px 32px; background: var(--surface); display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 16px 32px;">
       <h2 style="font-size: clamp(40px,7vw,72px); line-height: 1; letter-spacing: -0.025em; font-weight: 600; margin: 0;">OUR WORK</h2>
-      <p id="hero-tagline-text" style="font-family: 'Poppins', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0 0 0 auto; max-width: 62ch; text-align: right; text-wrap: pretty; padding-top: 12px; padding-bottom: 0px;">We design and deliver bespoke inflight products for airlines.<br>From tableware to amenities and textiles, each piece elevates the way an airline welcomes its passengers.</p>
+      <p id="hero-tagline-text" style="font-family: 'Poppins', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0 0 0 auto; max-width: 62ch; text-align: right; text-wrap: pretty; padding-top: 12px; padding-bottom: 0px;">We design and deliver bespoke inflight products for airlines.<br>From tableware to amenities and textiles, each piece elevates<br>the way an airline welcomes its passengers.</p>
     </section>
 
     <section id="work-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--border); border-bottom: 1px solid var(--ink);">
