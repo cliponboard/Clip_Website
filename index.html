@@ -32,7 +32,11 @@
   video::-webkit-media-controls, video::-webkit-media-controls-panel, video::-webkit-media-controls-play-button, video::-webkit-media-controls-start-playback-button, video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
   #hero-tagline h2 { flex: 0 0 auto; white-space: nowrap; }
   #hero-tagline-text { flex: 1 1 0; min-width: 0; }
+  #hero-tagline[data-under] { flex-wrap: wrap !important; }
+  #hero-tagline[data-under] #hero-tagline-text { flex: 0 1 auto !important; padding-top: 0 !important; margin: 0 !important; text-align: left !important; }
   @media (max-width: 767px) {
+    #hero-tagline-text br { display: none; }
+    #hero-tagline-text { font-size: clamp(11.5px, 3.6vw, 14px) !important; line-height: 1.5 !important; }
     #hero-tagline { flex-wrap: wrap !important; }
     #hero-tagline-text { flex: 1 1 100% !important; max-width: 100% !important; margin: 0 !important; padding-top: 0 !important; text-align: left !important; }
   }
@@ -207,7 +211,7 @@
     
     <section id="hero-tagline" style="padding: 56px 32px 32px 32px; background: var(--surface); display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; gap: 16px 32px;">
       <h2 style="font-size: clamp(40px,7vw,72px); line-height: 1; letter-spacing: -0.025em; font-weight: 600; margin: 0;">OUR WORK</h2>
-      <p id="hero-tagline-text" style="font-family: 'Poppins', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0 0 0 auto; max-width: 62ch; text-align: right; text-wrap: pretty; padding-top: 12px; padding-bottom: 0px;">We design and deliver bespoke inflight products for airlines.<br>From tableware to amenities and textiles, each piece elevates<br>the way an airline welcomes its passengers.</p>
+      <p id="hero-tagline-text" style="font-family: 'Poppins', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0 0 0 auto; max-width: 62ch; text-align: right; text-wrap: pretty; padding-top: 12px; padding-bottom: 0px;">We design and deliver bespoke inflight products for airlines. <br>From tableware to amenities and textiles, each piece elevates <br>the way an airline welcomes its passengers.</p>
     </section>
 
     <section id="work-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--border); border-bottom: 1px solid var(--ink);">
@@ -1517,6 +1521,16 @@ class Component extends DCLogic {
   zoomIn = () => { if (this._svg && this._zoom) this._svg.transition().duration(200).call(this._zoom.scaleBy, 1.5); };
   zoomOut = () => { if (this._svg && this._zoom) this._svg.transition().duration(200).call(this._zoom.scaleBy, 1 / 1.5); };
 
+  _tagFit = () => {
+    const s = document.getElementById("hero-tagline"), p = document.getElementById("hero-tagline-text");
+    if (!s || !p) return;
+    s.removeAttribute("data-under");
+    if (window.innerWidth <= 767) return;
+    const cs = getComputedStyle(p);
+    const lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.55;
+    const h = p.getBoundingClientRect().height - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    if (Math.round(h / lh) > 4) s.setAttribute("data-under", "1");
+  };
   _checkLong = () => {
     const body = document.getElementById("project-body");
     if (!body) return;
@@ -1545,9 +1559,10 @@ class Component extends DCLogic {
   componentWillUnmount() { window.removeEventListener("popstate", this._onPop); }
   componentDidUpdate() {
     this._syncHash();
-    this._heroCheck && this._heroCheck(); requestAnimationFrame(this._checkLong); setTimeout(this._playHero, 0); }
+    this._heroCheck && this._heroCheck(); this._tagFit && this._tagFit(); requestAnimationFrame(this._checkLong); setTimeout(this._playHero, 0); }
   componentDidMount() {
     window.addEventListener("popstate", this._onPop);
+    window.addEventListener("resize", this._tagFit); setTimeout(this._tagFit, 0); setTimeout(this._tagFit, 400); if (document.fonts && document.fonts.ready) document.fonts.ready.then(this._tagFit);
     { const r = this._readHash(); if (r && (r.page !== this.state.page || r.open !== this.state.open)) { this._fromPop = true; this.setState(r); } }
     document.addEventListener("visibilitychange", this._playHero); document.addEventListener("touchstart", this._playHero, { passive: true }); window.addEventListener("pageshow", this._playHero);
     window.addEventListener("scroll", this._heroCheck, { passive: true }); window.addEventListener("resize", this._heroCheck); setTimeout(this._heroCheck, 50);
