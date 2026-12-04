@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clip-site",
+      "runtimeExecutable": "powershell.exe",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "C:\\Users\\Big-Game\\AppData\\Local\\Temp\\claude\\s\\642787416232\\scratchpad\\serve.ps1", "-Root", "C:\\Users\\Big-Game\\Desktop\\website Clip\\Clip Website-responsive\\Clip_Website"],
+      "port": 8765
+    }
+  ]
+}
