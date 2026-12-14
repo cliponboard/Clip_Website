@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <script src="./image-slot.js"></script>
+<script src="./text-edit.js"></script>
 <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
 <style>
@@ -55,7 +56,6 @@
     html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; }
     html[data-over-hero="true"] #header-bar { background: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
     #mobile-logo { position: relative; }
-    #about-intro-text { text-align: center !important; }
     #mobile-logo-white { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     html[data-over-hero="true"] #mobile-logo img:first-child { opacity: 0; }
     html[data-over-hero="true"] #mobile-logo-white { display: block !important; opacity: 1 !important; }
@@ -91,7 +91,9 @@
     #news-section [data-news-year] { grid-template-columns: 1fr !important; gap: 20px !important; width: 100% !important; }
     #news-section [data-news-year] h2 { position: static !important; }
     [data-about-row] { grid-template-columns: 1fr !important; gap: 24px !important; }
-    [data-about-row] p { width: 100% !important; font-size: 16px !important; line-height: 1.55 !important; }
+    #about-title { font-size: 5.2vw !important; }
+      #about-intro { font-size: 16px !important; line-height: 1.55 !important; }
+      [data-about-row] p { width: 100% !important; font-size: 16px !important; line-height: 1.55 !important; }
     [data-about-row]:first-child { height: auto !important; padding-top: 24px !important; }
     [data-about-row]:first-child > div { order: -1; }
     button, a { max-width: 100%; }
@@ -824,8 +826,8 @@
   <main style="flex: 1;">
     <section style="min-height: 40vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 96px 32px 40px 32px; min-height: 393px; box-sizing: border-box;">
       
-      <p style="container-type: inline-size; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); width: 100%; max-width: 44rem; margin: 0 auto 0 auto; text-align: center; hyphens: none;"><span style="display: block; font-size: calc(100cqi / 17.6); white-space: nowrap;">Tailor-made inflight equipment,<br>from the first idea to the last detail.</span></p>
-      <div style="font-size: clamp(16px,1.7vw,20px); line-height: 1.55; color: var(--body); width: 100%; max-width: 44rem; margin: 32px auto 0 auto;"><p id="about-intro-text" dir="ltr" style="margin: 0; text-wrap: pretty; text-align: justify; text-align-last: center; hyphens: none;">Clip brings design, sourcing and production together. From the first brief to final delivery, we work alongside airline teams to create high-quality, bespoke tableware, amenity kits, textiles and skincare that offer the best value for each airline’s budget.<br><br>We care deeply about how each design feels in a passenger’s hands, how it works for the crew and how it reflects and elevates the airline’s identity.</p></div>
+      <p style="container-type: inline-size; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); width: 100%; max-width: 44rem; margin: 0 auto 0 auto; text-align: center; hyphens: none;"><span id="about-title" style="display: block; font-size: clamp(24px,3.2vw,38px); white-space: nowrap;">Tailor-made inflight equipment,<br>from the first idea to the last detail.</span></p>
+      <div id="about-intro" style="font-size: clamp(18px,2.1vw,25px); line-height: 1.5; color: var(--body); width: 100%; max-width: 44rem; margin: 32px auto 0 auto;"><p dir="ltr" style="margin: 0; text-wrap: pretty; text-align: center; hyphens: none;">Clip brings design, sourcing and production together. From the first brief to final delivery, we work alongside airline teams to create high-quality, bespoke tableware, amenity kits, textiles and skincare that offer the best value for each airline’s budget.<br><br>We care deeply about how each design feels in a passenger’s hands, how it works for the crew and how it reflects and elevates the airline’s identity.</p></div>
     </section>
 
     <section style="padding: 24px 32px 96px 32px; min-height: 1007px; box-sizing: border-box;">
@@ -1174,7 +1176,7 @@
         <h2 style="font-size: clamp(24px,3vw,36px); line-height: 1; letter-spacing: -0.02em; font-weight: 600; margin: 0; position: sticky; top: 96px;">{{ y.year }}</h2>
         <div data-news-grid="" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 22px;">
       <sc-for list="{{ y.items }}" as="n" hint-placeholder-count="3">
-        <a href="{{ n.href }}" target="{{ n.target }}" onClick="{{ n.onClick }}" style="{{ n.linkStyle }}" style-hover="opacity:0.75">
+        <a data-txid="news-{{ n.slotId }}" href="{{ n.href }}" target="{{ n.target }}" onClick="{{ n.onClick }}" style="{{ n.linkStyle }}" style-hover="opacity:0.75">
           <div style="display: flex; flex-direction: column; gap: 10px;">
             <div style="width: 100%; aspect-ratio: 3 / 2; overflow: hidden;">
               <image-slot id="news-{{ n.slotId }}" shape="rect" fit="cover" src="{{ n.src }}" placeholder="Drop article image"></image-slot>
@@ -1674,7 +1676,7 @@ class Component extends DCLogic {
       countLabel: items.length + " / " + PROJECTS.length + " programmes",
       items: items.map((p, n) => ({
         title: p.title, client: p.client, fullTitle: p.title, meta: p.client + " - " + p.cat + (p.cabin ? " - " + p.cabin : ""),
-        num: String(n + 1).padStart(2, "0"), open: (e) => { const t = e && e.target; if (document.querySelector("image-slot[data-reframe]")) { if (e && e.preventDefault) e.preventDefault(); return; } this.setState({ page: "project", open: p.id }); window.scrollTo(0, 0); },
+        num: String(n + 1).padStart(2, "0"), open: (e) => { const t = e && e.target; if (document.querySelector("image-slot[data-reframe]") || document.body.hasAttribute("data-text-edit")) { if (e && e.preventDefault) e.preventDefault(); return; } this.setState({ page: "project", open: p.id }); window.scrollTo(0, 0); },
         id: p.id, src: img(p.i),
         setRef: (el) => { if (el && el.src !== img(p.i)) el.src = img(p.i); }
       })),
@@ -1748,7 +1750,7 @@ class Component extends DCLogic {
         showMore: !_strip,
         date: n.d, title: n.h || n.t, body: n.b, source: n.s,
         href: n.u || "#", target: n.u ? "_blank" : "_self",
-        onClick: (e) => { if (document.querySelector("image-slot[data-reframe]") || !n.u) e.preventDefault(); },
+        onClick: (e) => { if (document.querySelector("image-slot[data-reframe]") || document.body.hasAttribute("data-text-edit") || !n.u) e.preventDefault(); },
         linkStyle: "display:block;text-decoration:none;color:inherit;" + (n.u ? "cursor:pointer;" : "cursor:default;"),
         slotId: _ids.get(n0), src: n.m ? img(n.m) : "",
         setRef: (el) => { if (el && el.src !== img(n.m)) el.src = img(n.m); }
