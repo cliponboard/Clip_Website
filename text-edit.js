@@ -9,7 +9,7 @@
 (() => {
   'use strict';
   const STATE_FILE = '.text-slots.state.json';
-  const INLINE = new Set(['B', 'I', 'STRONG', 'EM', 'U', 'BR', 'SUP', 'SUB']);
+  const INLINE = new Set(['B', 'I', 'STRONG', 'EM', 'U', 'BR', 'SUP', 'SUB', 'SPAN', 'FONT', 'SMALL', 'MARK']);
   const KEEP = new Set(['B', 'I', 'STRONG', 'EM', 'U', 'BR', 'SUP', 'SUB']);
   const NO_TAG = new Set(['SCRIPT', 'STYLE', 'TEMPLATE', 'SVG', 'IMAGE-SLOT', 'INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A', 'VIDEO', 'IFRAME', 'HEAD', 'HELMET', 'NOSCRIPT', 'OPTION']);
   const NO_ANCESTOR = 'script,style,template,svg,image-slot,header,nav,#header-bar,#tx-ui,[data-tx-skip],[aria-hidden="true"],#clip-lightbox';
