@@ -52,7 +52,8 @@
     const a = el.closest('[data-txid]');
     if (a) return a.getAttribute('data-txid');
     if (el.closest('footer')) return 'g';
-    return 'p' + (location.hash || '#work');
+    // Saved text edits are keyed by the old #page names; the site supplies them now that addresses are clean.
+    return 'p' + (typeof window.__clipScope === 'function' ? window.__clipScope() : (location.hash || '#work'));
   }
   function isCandidate(el) {
     if (NO_TAG.has(el.tagName.toUpperCase())) return false;

@@ -1271,6 +1271,41 @@ const PROJECTS = [
   { id: 31, client: "Seawool", title: "Seawool blanket", cat: "Textiles", cabin: "", i: "images/work/work-31.webp", context: "Recycled PET blanket.", role: "Design, sourcing and production.", result: "Details to follow." }
 ];
 
+// Clean page addresses: www.cliponboard.com/<slug>. Each slug also needs a <slug>.html loader file at the repo root.
+const SLUGS = {
+  26: "chinaairlines-businesstableware",
+  1: "swiss-premiumeconomyamenitykit",
+  2: "evaair-economytableware",
+  3: "swiss-economybentobox-black",
+  4: "flydubai-businessheadphones",
+  5: "vivajet-privatejetamenitykit",
+  6: "starlux-firstdeparturekit",
+  7: "swiss-firstpyjama",
+  8: "swiss-firstamenitykit",
+  9: "brusselsairlines-businessamenitykit",
+  10: "beond-premiumtableware",
+  11: "starlux-firsttableware",
+  12: "evaair-premiumeconomytableware",
+  13: "edelweiss-businesstableware",
+  15: "edelweiss-economytableware",
+  14: "evaair-premiumeconomyamenitykit",
+  16: "saltandpeppershakers",
+  17: "westjet-businesstableware",
+  18: "swiss-firstpyjama-zimmerli",
+  19: "edelweiss-businessamenitykit",
+  20: "swiss-businesslavatoryitems",
+  21: "hongkongairlines-businesstableware",
+  22: "swiss-economybentobox",
+  23: "jetblue-businessamenitykit",
+  24: "hongkongairlines-economytableware",
+  27: "flydubai-businesstableware",
+  28: "hongkongairlines-businessamenitykit",
+  29: "swiss-businessamenitykit",
+  30: "hay-cutlery",
+  31: "seawool-blanket"
+};
+const PAGES = ["work", "about", "news", "contact"];
+
 const NEWS = [
   { h: "SWISS First Class kit as a durable lifestyle accessory", d: "Aug 2026", t: "Clip featured in OnBoard Hospitality", u: "https://issuu.com/bmipublishingltd/docs/obh-107/54", s: "OnBoard Hospitality", m: "images/news/news-aug-2026-clip-featured-in-onboard-hospitality.webp", b: "Second wind, amenity kits as a durable lifestyle accessory: our SWISS First Class amenity kit as a prime example." },
   { h: "Clip celebrates its 10th anniversary at WTCE", d: "Apr 2026", t: "Clip celebrates 10-year anniversary!", u: "https://www.pax-intl.com/product-news-events/events/2026/04/14/clip-celebrates-10-year-anniversary-at-wtce/", s: "PAX International", m: "images/news/news-apr-2026-clip-celebrates-10-year-anniversary-.webp", b: "Clip marked its 10th anniversary at WTCE today, inviting select guests to its booth for a celebratory gathering." },
@@ -1548,18 +1583,34 @@ class Component extends DCLogic {
     body.setAttribute("data-long", txt.scrollHeight > lh * 26 ? "true" : "false");
   };
   _hashFor(s) { return s.page === "project" && s.open != null ? "#project/" + s.open : "#" + (s.page || "work"); }
+  _pathFor(s) {
+    if (s.page === "project" && s.open != null) return "/" + (SLUGS[s.open] || "project-" + s.open);
+    return s.page && s.page !== "work" ? "/" + s.page : "/";
+  }
   _readHash = () => {
+    // Old #project/N and #about links still work; they are rewritten to the clean address.
     const h = (location.hash || "").replace(/^#/, "");
-    if (!h) return { page: "work", open: null };
-    const [page, id] = h.split("/");
-    if (page === "project" && id) return { page: "project", open: isNaN(+id) ? id : +id };
-    return ["work", "about", "news", "contact"].includes(page) ? { page, open: null } : null;
+    if (h) {
+      const [page, id] = h.split("/");
+      if (page === "project" && id) return { page: "project", open: isNaN(+id) ? id : +id };
+      if (PAGES.includes(page)) return { page, open: null };
+    }
+    let seg = location.pathname;
+    try { seg = decodeURIComponent(seg); } catch (e) {}
+    seg = seg.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "").toLowerCase();
+    if (!seg || seg === "index") return { page: "work", open: null };
+    if (PAGES.includes(seg)) return { page: seg, open: null };
+    for (const k in SLUGS) if (SLUGS[k] === seg) return { page: "project", open: +k };
+    const m = /^project-(\d+)$/.exec(seg);
+    if (m && PROJECTS.some(p => p.id === +m[1])) return { page: "project", open: +m[1] };
+    return { page: "work", open: null };
   };
+  _fixUrl() { const p = this._pathFor(this.state); if (location.pathname !== p || location.hash) { try { history.replaceState(null, "", p + location.search); } catch (e) {} } }
   _onPop = () => { const r = this._readHash(); if (r) { this._fromPop = true; this.setState({ ...r, menuOpen: false }); window.scrollTo(0, 0); } };
   _syncHash() {
-    const h = this._hashFor(this.state);
-    if (this._fromPop) { this._fromPop = false; return; }
-    if (location.hash !== h && !(h === "#work" && !location.hash)) { try { history.pushState(null, "", h); } catch (e) {} }
+    if (this._fromPop) { this._fromPop = false; this._fixUrl(); return; }
+    const p = this._pathFor(this.state);
+    if (location.pathname !== p || location.hash) { try { history.pushState(null, "", p + location.search); } catch (e) {} }
   }
   componentWillUnmount() { window.removeEventListener("popstate", this._onPop); }
   componentDidUpdate() {
@@ -1568,7 +1619,8 @@ class Component extends DCLogic {
   componentDidMount() {
     window.addEventListener("popstate", this._onPop);
     window.addEventListener("resize", this._tagFit); setTimeout(this._tagFit, 0); setTimeout(this._tagFit, 400); if (document.fonts && document.fonts.ready) document.fonts.ready.then(this._tagFit);
-    { const r = this._readHash(); if (r && (r.page !== this.state.page || r.open !== this.state.open)) { this._fromPop = true; this.setState(r); } }
+    window.__clipScope = () => this._hashFor(this.state);
+    { const r = this._readHash(); if (r && (r.page !== this.state.page || r.open !== this.state.open)) { this._fromPop = true; this.setState(r); } else this._fixUrl(); }
     document.addEventListener("visibilitychange", this._playHero); document.addEventListener("touchstart", this._playHero, { passive: true }); window.addEventListener("pageshow", this._playHero);
     window.addEventListener("scroll", this._heroCheck, { passive: true }); window.addEventListener("resize", this._heroCheck); setTimeout(this._heroCheck, 50);
     this._onResizeLong = () => this._checkLong();
