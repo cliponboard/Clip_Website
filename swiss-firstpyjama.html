@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clip</title>
+<style>html,body{margin:0;background:#111}</style>
+</head>
+<body>
+<!-- Loader for a clean address such as /chinaairlines-businesstableware.
+     GitHub Pages serves this file; it shows the one site in index.html, which picks the page from the address. -->
+<script>
+fetch("/index.html").then(function (r) {
+  if (!r.ok) throw new Error(r.status);
+  return r.text();
+}).then(function (html) {
+  html = html.replace(/<head([^>]*)>/i, '<head$1><base href="/">');
+  document.open();
+  document.write(html);
+  document.close();
+}).catch(function () { location.replace("/"); });
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</body>
+</html>
