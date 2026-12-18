@@ -1588,13 +1588,6 @@ class Component extends DCLogic {
     return s.page && s.page !== "work" ? "/" + s.page : "/";
   }
   _readHash = () => {
-    // Old #project/N and #about links still work; they are rewritten to the clean address.
-    const h = (location.hash || "").replace(/^#/, "");
-    if (h) {
-      const [page, id] = h.split("/");
-      if (page === "project" && id) return { page: "project", open: isNaN(+id) ? id : +id };
-      if (PAGES.includes(page)) return { page, open: null };
-    }
     let seg = location.pathname;
     try { seg = decodeURIComponent(seg); } catch (e) {}
     seg = seg.replace(/^\/+|\/+$/g, "").replace(/\.html?$/i, "").toLowerCase();
