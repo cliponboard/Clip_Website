@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
 <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Clip</title>
+<title>Clip - Edelweiss Business class kit</title>
 <style>html,body{margin:0;background:#111}</style>
 </head>
 <body>
@@ -19,6 +19,7 @@ fetch("/index.html").then(function (r) {
   return r.text();
 }).then(function (html) {
   html = html.replace(/<head([^>]*)>/i, '<head$1><base href="/">');
+  html = html.replace(/<title>[^<]*<\/title>/i, function () { return "<title>" + document.title + "</title>"; });
   document.open();
   document.write(html);
   document.close();
