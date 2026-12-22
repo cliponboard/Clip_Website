@@ -30,6 +30,8 @@
   a { color: var(--ink); text-decoration: none; }
   a:hover { color: var(--accent); }
   ::selection { background: var(--selection); }
+  /* The editor's dashed frame: page re-renders drop the slot's data-filled attribute, which would show it over loaded photos. */
+  image-slot::part(ring) { display: none; }
   [data-scroll="filmstrip"]::-webkit-scrollbar { display: none; }
   @keyframes clip-marquee { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
   @media (min-width: 768px) {
@@ -222,7 +224,7 @@
       <p id="hero-tagline-text" style="font-family: 'Poppins', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: var(--ink); margin: 0 0 0 auto; max-width: 62ch; text-align: right; text-wrap: pretty; padding-top: 12px; padding-bottom: 0px;">We design and deliver bespoke inflight products for airlines. <br>From tableware to amenities and textiles, each piece elevates <br class="tg-br">the way an airline welcomes its passengers.</p>
     </section>
 
-    <section id="work-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--grid-bg); border-bottom: 1px solid var(--ink);">
+    <section id="work-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: var(--grid-bg); border-bottom: 1px solid var(--ink);">
       <sc-for list="{{ items }}" as="p" hint-placeholder-count="12">
         <button onClick="{{ p.open }}" style="background:var(--bg);border:0;padding:0;margin:0;text-align:left;cursor:pointer;display:grid;grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);min-width:0;row-gap:0;align-content:start;font-family:inherit;color:inherit" style-hover="background:var(--hover-surface)">
           <div style="aspect-ratio: 1 / 1; overflow: hidden; background: var(--surface);">
