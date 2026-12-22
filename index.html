@@ -1604,7 +1604,7 @@ class Component extends DCLogic {
     const s = this.state;
     const p = s.page === "project" && PROJECTS.find(p => p.id === s.open);
     const name = p ? p.title : { about: "About", news: "News", contact: "Contact" }[s.page];
-    document.title = name ? "Clip - " + name : "Clip | Smart Solutions Onboard";
+    document.title = name ? "Clip | " + name : "Clip | Smart Solutions Onboard";
   }
   _readHash = () => {
     let seg = location.pathname;
